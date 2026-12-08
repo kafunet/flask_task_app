@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <title>Edytuj notatkę</title>
+</head>
+<body>
+    <h1>Edytuj notatkę: {{ note.title }}</h1>
+
+    <form method="post">
+{{ form.hidden_tag() }}
+        <label>Tytuł:<br>
+            <input type="text" name="title" required maxlength="120"
+                   value="{{ note.title }}">
+        </label><br><br>
+
+        <label>Treść:<br>
+            <textarea name="content" required rows="5" cols="40">{{ note.content }}</textarea>
+        </label><br><br>
+
+        <label>
+            <input type="checkbox" name="done" value="1"
+                   {% if note.done %}checked{% endif %}>
+            Zrobione
+        </label><br><br>
+<p>
+    {{ form.due_date.label }}<br>
+    {{ form.due_date() }}
+    {% for error in form.due_date.errors %}
+        <span style="color: red; font-size: 0.9em;">{{ error }}</span><br>
+    {% endfor %}
+</p>
+
+        <button type="submit">Zapisz zmiany</button>
+        <a href="{{ url_for('notes.index') }}">Anuluj</a>
+    </form>
+
+    {% if note.created_at %}
+        <p><small>Utworzono: {{ note.created_at.strftime("%Y-%m-%d %H:%M") }}</small></p>
+    {% endif %}
+</body>
+</html>

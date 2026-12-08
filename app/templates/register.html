@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Rejestracja</h1>
+
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}   {# CSRF — bez tego validate_on_submit() odrzuci POST #}
+
+    <p>
+        {{ form.username.label }}<br>
+        {{ form.username(size=32, autocomplete="username") }}
+        {% for error in form.username.errors %}
+            <span class="error">{{ error }}</span><br>
+        {% endfor %}
+    </p>
+
+    <p>
+        {{ form.email.label }}<br>
+        {{ form.email(size=32, autocomplete="email") }}
+        {% for error in form.email.errors %}
+            <span class="error">{{ error }}</span><br>
+        {% endfor %}
+    </p>
+
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(size=32, autocomplete="new-password") }}
+        {% for error in form.password.errors %}
+            <span class="error">{{ error }}</span><br>
+        {% endfor %}
+    </p>
+
+    <p>
+        {{ form.password_confirm.label }}<br>
+        {{ form.password_confirm(size=32, autocomplete="new-password") }}
+        {% for error in form.password_confirm.errors %}
+            <span class="error">{{ error }}</span><br>
+        {% endfor %}
+    </p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+
+<p>Masz już konto? <a href="{{ url_for('auth.login') }}">Zaloguj się</a></p>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Moje notatki</h1>
+
+<p>
+    <a href="{{ url_for('notes.add_note') }}">+ Dodaj notatkę</a> |
+    <a href="{{ url_for('notes.archive') }}">📦 Archiwum</a>
+    
+</p>
+
+{% if notes %}
+    <ul>
+    {% for note in notes %}
+        <li>
+            <strong>{{ note.title }}</strong><br>
+            {{ note.content }}<br>
+
+            {% if note.due_date %}
+                {% if note.due_date < today and not note.done %}
+                    <small style="color: red;">
+                        ⚠️ Termin minął: {{ note.due_date.strftime("%d.%m.%Y") }}
+                    </small>
+                {% else %}
+                    <small>Termin: {{ note.due_date.strftime("%d.%m.%Y") }}</small>
+                {% endif %}
+            {% endif %}
+
+            <br>
+            <a href="{{ url_for('notes.edit_note', note_id=note.id) }}">Edytuj</a>
+
+            <form action="{{ url_for('notes.toggle_note', note_id=note.id) }}"
+                  method="post" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="checkbox">
+                    {% if note.done %}Oznacz jako niezrobione{% else %}Oznacz jako zrobione{% endif %}
+                </button>
+            </form>
+
+            {% if note.done %}
+                <form action="{{ url_for('notes.archive_task', note_id=note.id) }}"
+            
+                      method="post" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">Archiwizuj</button>
+                </form>
+            {% endif %}
+
+            <form action="{{ url_for('notes.delete_note', note_id=note.id) }}"
+                  method="post" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Usuń</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Nie masz jeszcze żadnych notatek. <a href="{{ url_for('notes.add_note') }}">Dodaj pierwszą</a>.</p>
+{% endif %}
+{% endblock %}

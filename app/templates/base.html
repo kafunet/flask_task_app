@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Notatnik</title>
+</head>
+<body>
+
+<nav>
+    {% if current_user.is_authenticated %}
+        <span>Witaj, <strong>{{ current_user.username }}</strong>!</span>
+        <a href="{{ url_for('notes.index') }}">Notatki</a>
+        <a href="{{ url_for('notes.add_note') }}">Dodaj notatkę</a>
+        <a href="{{ url_for('notes.archive') }}">Archiwum</a>
+        <form method="POST" action="{{ url_for('auth.logout') }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Wyloguj</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('auth.login') }}">Zaloguj</a>
+        <a href="{{ url_for('auth.register') }}">Zarejestruj</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{# Komunikaty flash #}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+{# Miejsce na zawartość szablonów potomnych #}
+{% block content %}{% endblock %}
+
+</body>
+</html>

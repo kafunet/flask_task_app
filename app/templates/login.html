@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Zaloguj się</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.email.label }}<br>{{ form.email() }}
+       {% for e in form.email.errors %}<span class="error">{{ e }}</span>{% endfor %}</p>
+    <p>{{ form.password.label }}<br>{{ form.password() }}
+       {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}</p>
+    <p>{{ form.remember() }} {{ form.remember.label }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+<p>Nie masz konta? <a href="{{ url_for('auth.register') }}">Zarejestruj się</a></p>
+{% endblock %}

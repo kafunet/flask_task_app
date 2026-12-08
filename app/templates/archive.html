@@ -1,0 +1,43 @@
+<head>
+    <meta charset="utf-8">
+    <title>Archiwum zadań</title>
+</head>
+<body>
+    <h1>Archiwum</h1>
+    <a href="{{ url_for('notes.index') }}">Powróć do nie zrobionych</a>
+    <ul>
+        {% for note in notes %}
+            <li>
+                <strong>{{ note.title }}</strong>
+                <br>
+                {{ note.content }}
+                <br>
+
+                {% if note.archived_at %}
+                    <small>
+                        Zarchiwizowano:
+                        {{ note.archived_at.strftime("%Y-%m-%d %H:%M") }} UTC
+                    </small>
+                    <br>
+                {% endif %}
+
+                <form action="{{ url_for('notes.unarchive_task', note_id=note.id) }}"
+                      method="post" style="display:inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">Przywróć</button>
+
+                </form>
+
+                <form action="{{ url_for('notes.delete_note', note_id=note.id) }}"
+                      method="post" style="display:inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">Usuń trwale</button>
+                </form>
+            </li>
+        {% else %}
+            <li>Archiwum jest puste.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+

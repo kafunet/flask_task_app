@@ -1,0 +1,48 @@
+# Środowisko wirtualne
+venv/
+.venv/
+
+# Pliki Pythona (skompilowane)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bazy danych i pliki lokalne (Flask instance)
+instance/
+*.db
+*.sqlite3
+
+# Zmienne środowiskowe i sekrety (BARDZO WAŻNE!)
+.env
+.env.*
+.flaskenv
+
+# Foldery edytorów i systemu
+.vscode/
+.idea/
+.DS_Store
+
+# Testy i cache
+.pytest_cache/
+.coverage
+# --- FRONTEND (Vue / Vite) ---
+
+# Zależności (odpowiednik venv w Pythonie - waży setki MB!)
+node_modules/
+
+# Zbudowana wersja produkcyjna (tworzona przez npm run build)
+dist/
+dist-ssr/
+
+# Lokalne pliki konfiguracyjne i sekrety frontendu
+.env.local
+.env.*.local
+
+# Cache Vite
+.vite/
+
+# Pliki logów z npm/yarn/pnpm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
