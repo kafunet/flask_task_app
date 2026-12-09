@@ -1,8 +1,21 @@
+from flask import Flask
 from flask_wtf import FlaskForm
-from wtforms import (BooleanField, DateField, PasswordField, StringField,
-                     SubmitField, TextAreaField)
-from wtforms.validators import (DataRequired, Email, EqualTo, InputRequired,
-                                Length, Optional)
+from wtforms import (
+    BooleanField,
+    DateField,
+    PasswordField,
+    StringField,
+    SubmitField,
+    TextAreaField,
+)
+from wtforms.validators import (
+    DataRequired,
+    Email,
+    EqualTo,
+    InputRequired,
+    Length,
+    Optional,
+)
 
 
 class NoteForm(FlaskForm):
@@ -26,6 +39,14 @@ class NoteForm(FlaskForm):
     )
     done = BooleanField("Zroobioneneenenen")
     submit = SubmitField("Sejwij to")
+
+
+class CommentForm(FlaskForm):
+    content = TextAreaField(
+        "Napisz komentarz...",
+        validators=[DataRequired(message="Tresc komentarza jest wymagana")],
+    )
+    submit = SubmitField("Dodaj komentarz ")
 
 
 class SearchForm(FlaskForm):

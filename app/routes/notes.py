@@ -5,8 +5,8 @@ from flask_login import current_user, login_required
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..extensions import db
-from ..forms import EditNoteForm, NoteForm
-from ..models import Note
+from ..forms import CommentForm, EditNoteForm, NoteForm
+from ..models import Comment, Note
 
 notes_bp = Blueprint("notes", __name__)
 
@@ -65,6 +65,29 @@ def add_note():
 
     print("DANE Z FORMULARZA HTML:", request.form)
     return render_template("add.html", form=form)
+
+
+@notes_bp.route("/<int:note_id>/comments", methods=["GET", "POST"])
+@login_required
+def add_comment(note_id):
+    note = db.get_or_404(Note, note_id)
+    if note.user_id != current_user.id:
+        abort(403)
+    form = CommentForm()
+    if form.validate_on_submit():
+        new_comment = Comment(
+            content=form.content.data.strip(), author=current_user, note=note
+        )
+        try:
+            db.session.add(new_comment)
+            db.session.commit()
+            flash("Komentarz zostal dodany")
+            return redirect(url_for("notes.add_comment", note_id=note.id))
+        except SQLAlchemyError:
+            db.session.rollback()
+            flash("Wystapil blad podczas zapisu komnetarza. Sprobuj ponownie.", "error")
+
+    return render_template("comments.html", note=note, form=form)
 
 
 @notes_bp.route("/toggle/<int:note_id>", methods=["POST"])
