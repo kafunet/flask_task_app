@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{%block content%}
+<head>
+  <meta charset="utf-8">
+  <title>Dodaj komentarz</title>
+</head>
+<body>
+  <h1>Nowy komentarz do: {{note.title}}</h1>
+<div>
+  {% for comment in note.comments %}
+  <strong>{{ comment.author.username }}</strong>
+      <p>{{ comment.content }} </p>
+  <small>{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+</div>
+  {% else %}
+      <p>Brak komentarzy. Badz pierwszy</p>
+  {% endfor %}
+
+<h3>Dodaj nowy komentarz:</h3>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+    <div>
+      
+      {{ form.content(rows=3, style="width: 100%") }}
+      {% for error in form.content.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    
+      {{ form.submit() }}
+      <a href="{{ url_for('notes.index') }}">Powrot do listy: </a>
+      
+
+
+ 
+    </div>
+
+
+
+
+</form>
+</body>
+{% endblock %}
