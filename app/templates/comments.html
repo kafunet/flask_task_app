@@ -1,43 +1,47 @@
 {% extends "base.html" %}
-{%block content%}
-<head>
-  <meta charset="utf-8">
-  <title>Dodaj komentarz</title>
-</head>
-<body>
-  <h1>Nowy komentarz do: {{note.title}}</h1>
+
+{% block content %}
+<h1>Komentarze do zadania: {{ note.title }}</h1>
+
 <div>
   {% for comment in note.comments %}
-  <strong>{{ comment.author.username }}</strong>
-      <p>{{ comment.content }} </p>
-  <small>{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
-</div>
+    {% if not comment.is_private or comment.author_id == current_user.id or note.user_id == current_user.id %}
+      <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
+        <strong>{{ comment.author.username }}</strong>
+        {% if comment.is_private %}
+            <span style="color: gray;">🔒 Prywatny</span>
+        {% endif %}
+        <p>{{ comment.content }}</p>
+        <small>{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+      </div>
+    {% endif %}
   {% else %}
-      <p>Brak komentarzy. Badz pierwszy</p>
+    <p>Brak komentarzy. Bądź pierwszy!</p>
   {% endfor %}
+</div>
+
+<hr>
 
 <h3>Dodaj nowy komentarz:</h3>
-
 <form method="post">
     {{ form.hidden_tag() }}
+    
     <div>
-      
       {{ form.content(rows=3, style="width: 100%") }}
       {% for error in form.content.errors %}
-            <span style="color: red;">{{ error }}</span>
-        {% endfor %}
-    
-      {{ form.submit() }}
-      <a href="{{ url_for('notes.index') }}">Powrot do listy: </a>
-      
-
-
- 
+        <span style="color: red;">{{ error }}</span>
+      {% endfor %}
     </div>
 
+    <div style="margin-top: 10px;">
+        {{ form.is_private() }}
+        {{ form.is_private.label }}
+    </div>
 
-
-
+    <!-- Przycisk zapisu i powrót na samym dole -->
+    <div style="margin-top: 15px;">
+      {{ form.submit() }}
+      <a href="{{ url_for('notes.index') }}" style="margin-left: 15px;">Powrót do listy</a>
+    </div>
 </form>
-</body>
 {% endblock %}

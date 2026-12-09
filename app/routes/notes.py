@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from flask import Blueprint, flash, redirect, render_template, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, url_for
 from flask_login import current_user, login_required
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -9,23 +9,39 @@ from ..forms import CommentForm, EditNoteForm, NoteForm
 from ..models import Comment, Note
 
 notes_bp = Blueprint("notes", __name__)
+from sqlalchemy import or_
 
 
-@notes_bp.route("/")
+@notes_bp.route("/", methods=["GET", "POST"])  # <-- Dodajemy POST!
 @login_required
 def index():
+    # Używamy NoteForm do tworzenia notatki
     form = NoteForm()
-    # tylko notatki zalogowanego użytkownika
-    query = Note.query.filter_by(user_id=current_user.id)
 
+    # Jeśli formularz został wysłany i jest poprawny:
     if form.validate_on_submit():
-        if form.date_from.data:
-            query = query.filter(Note.due_date >= form.date_from.data)
-        if form.date_to.data:
-            query = query.filter(Note.due_date <= form.date_to.data)
+        note = Note(
+            title=form.title.data.strip(),
+            content=form.content.data.strip(),
+            due_date=form.due_date.data,
+            done=form.done.data,
+            is_private=form.is_private.data,  # <-- Zapisujemy prywatność!
+            user_id=current_user.id,
+        )
+        db.session.add(note)
+        db.session.commit()
+        flash("Notatka została dodana.", "success")
+        return redirect(url_for("notes.index"))
+
+    # Pobieranie notatek (moje + publiczne) - bez filtrowania po datach
+    query = Note.query.filter(
+        or_(Note.user_id == current_user.id, Note.is_private == False)
+    )
 
     notes = query.order_by(Note.due_date.asc().nullslast()).all()
     today = date.today()
+
+    # Przekazujemy NoteForm do szablonu
     return render_template("index.html", notes=notes, form=form, today=today)
 
 
@@ -71,12 +87,15 @@ def add_note():
 @login_required
 def add_comment(note_id):
     note = db.get_or_404(Note, note_id)
-    if note.user_id != current_user.id:
+    if note.user_id != current_user.id and note.is_private:
         abort(403)
     form = CommentForm()
     if form.validate_on_submit():
         new_comment = Comment(
-            content=form.content.data.strip(), author=current_user, note=note
+            content=form.content.data.strip(),
+            author=current_user,
+            note=note,
+            is_private=form.is_private.data,
         )
         try:
             db.session.add(new_comment)
@@ -114,6 +133,7 @@ def edit_note(note_id):
         note.content = form.content.data.strip()
         note.due_date = form.due_date.data
         note.done = form.done.data
+        note.is_private = form.is_private.data
         db.session.commit()
         flash("Notatka została zaktualizowana.", "success")
         return redirect(url_for("notes.index"))

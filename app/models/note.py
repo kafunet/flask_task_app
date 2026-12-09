@@ -13,6 +13,7 @@ class Note(db.Model):
     due_date = db.Column(db.Date, nullable=True)
     archived = db.Column(db.Boolean, nullable=False, default=False, server_default="0")
     archived_at = db.Column(db.DateTime, nullable=True)
+    is_private = db.Column(db.Boolean, default=False, nullable=False)
 
     # nullable=True, żeby nie wysypać migracji na istniejących notatkach
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)

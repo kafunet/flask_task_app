@@ -23,6 +23,10 @@
                    {% if note.done %}checked{% endif %}>
             Zrobione
         </label><br><br>
+            <div>
+                {{ form.is_private() }}
+                {{ form.is_private.label }}
+            </div>
 <p>
     {{ form.due_date.label }}<br>
     {{ form.due_date() }}

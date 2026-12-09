@@ -20,7 +20,7 @@ from wtforms.validators import (
 
 class NoteForm(FlaskForm):
     title = StringField(
-        "Zapodaj tytuł taska",
+        "Podaj tytuł taska",
         validators=[
             DataRequired(message="Tytuł jest wymagany."),
             Length(max=120, message="Tytuł może mieć maksymalnie 120 znaków."),
@@ -37,14 +37,18 @@ class NoteForm(FlaskForm):
         ],  # pole opcjonalne
         format="%Y-%m-%d",
     )
-    done = BooleanField("Zroobioneneenenen")
-    submit = SubmitField("Sejwij to")
+    done = BooleanField("Zrobione")
+    is_private = BooleanField("Zadanie prywatne (widoczne tylko dla Ciebie) ")
+    submit = SubmitField("Zapisz")
 
 
 class CommentForm(FlaskForm):
     content = TextAreaField(
         "Napisz komentarz...",
         validators=[DataRequired(message="Tresc komentarza jest wymagana")],
+    )
+    is_private = BooleanField(
+        "Komentarz prywatny (widoczny tylko dla Ciebie i autora zadania)"
     )
     submit = SubmitField("Dodaj komentarz ")
 
