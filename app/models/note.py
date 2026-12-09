@@ -16,6 +16,7 @@ class Note(db.Model):
 
     # nullable=True, żeby nie wysypać migracji na istniejących notatkach
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
+    comments = db.relationship("Comment", backref="note", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Note {self.id}: {self.title}>"
