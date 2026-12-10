@@ -1,6 +1,22 @@
 {% extends "base.html" %}
 
 {% block content %}
+{% if unread_comments %}
+    <div style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #ffeeba;">
+        <h3>🔔 Masz nowe powiadomienia:</h3>
+        <ul>
+            {% for comment in unread_comments %}
+                <li>
+                    Nowy komentarz od <strong>{{ comment.author.username }}</strong> 
+                    do zadania: 
+                    <a href="{{ url_for('notes.add_comment', note_id=comment.note_id) }}">
+                        {{ comment.note.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
 <h1>Moje notatki</h1>
 
 <p>
@@ -30,13 +46,7 @@
             <a href="{{ url_for('notes.edit_note', note_id=note.id) }}">Edytuj</a>
             <a href="{{ url_for('notes.add_comment', note_id=note.id) }}" style="margin-left: 10px; font-weight: bold;">
                 Komentarze ({{ note.comments|length }})</a>
-            <form action="{{ url_for('notes.toggle_note', note_id=note.id) }}"
-                  method="post" style="display:inline">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="checkbox">
-                    {% if note.done %}Oznacz jako niezrobione{% else %}Oznacz jako zrobione{% endif %}
-                </button>
-            </form>
+            
 
             {% if note.done %}
                 <form action="{{ url_for('notes.archive_task', note_id=note.id) }}"
@@ -46,12 +56,12 @@
                     <button type="submit">Archiwizuj</button>
                 </form>
             {% endif %}
-
-            <form action="{{ url_for('notes.delete_note', note_id=note.id) }}"
-                  method="post" style="display:inline">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit">Usuń</button>
-            </form>
+<form action="{{ url_for('notes.close_note', note_id=note.id) }}" method="POST" 
+      onsubmit="return confirm('Czy na pewno chcesz oznaczyć zadanie \'{{ note.title }}\' jako zrobione i przenieść do archiwum?');"
+      style="display:inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" style="background-color: #4CAF50; color: white;">Zrobione (Archiwizuj)</button>
+</form>
         </li>
     {% endfor %}
     </ul>

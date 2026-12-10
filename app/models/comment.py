@@ -10,6 +10,7 @@ class Comment(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     note_id = db.Column(db.Integer, db.ForeignKey("notes.id"), nullable=False)
     is_private = db.Column(db.Boolean, default=False, nullable=False)
+    is_read = db.Column(db.Boolean, default=False, nullable=False)
 
     author = db.relationship("User", backref="comments")
 
