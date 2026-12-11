@@ -46,12 +46,6 @@ def index():
         )
         .all()
     )
-    print("=== DEBUG POWIADOMIEŃ ===")
-    print(f"Liczba nieprzeczytanych: {len(unread_comments)}")
-    for c in unread_comments:
-        print(f"Od: {c.author.username}, Zadanie: {c.note.title}")
-        print("=========================")
-    # ---------------------------
 
     notes = query.order_by(Note.due_date.asc().nullslast()).all()
     today = date.today()

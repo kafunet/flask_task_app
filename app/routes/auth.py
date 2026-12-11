@@ -43,6 +43,9 @@ def login():
         user = User.query.filter_by(email=form.email.data.lower()).first()
         if user and user.check_password(form.password.data):
             login_user(user, remember=form.remember.data)
+            next_page = request.args.get("next")
+            if next_page and next_page.startswith("/"):
+                return redirect(next_page)
             flash("Zalogowano pomyślnie.", "success")
             return redirect(url_for("notes.index"))
 

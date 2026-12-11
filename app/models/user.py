@@ -10,6 +10,7 @@ class User(db.Model, UserMixin):
     username = db.Column(db.String(80), unique=True, nullable=True)
     email = db.Column(db.String(120), unique=True, nullable=True)
     password_hash = db.Column(db.String(128), nullable=False)
+    api_key_hash = db.Column(db.String(128), nullable=True)
 
     notes = db.relationship("Note", backref="author", lazy=True)
 

@@ -1,22 +1,20 @@
 from flask import Blueprint, jsonify, request
 from flask_login import current_user, login_required
 
-from ..extensions import db
+from app.utils.decorators import api_key_required
+
+from ..extensions import db, limiter
 from ..models import Note
 
 api_notes_bp = Blueprint("api_notes", __name__)
 
 
 @api_notes_bp.route("/notes", methods=["GET"])
-@login_required
-def get_notes():
-    notes = Note.query.filter_by(user_id=current_user.id).all()
-    return jsonify(
-        [
-            {"id": n.id, "title": n.title, "content": n.content, "done": n.done}
-            for n in notes
-        ]
-    )
+@limiter.limit("5 per minute")  # <-- LIMIT 5 ŻĄDAŃ NA MINUTĘ
+@api_key_required
+def api_get_notes(current_api_user):
+    notes = Note.query.filter_by(user_id=current_api_user.id).all()
+    return jsonify([{"id": n.id, "title": n.title} for n in notes])
 
 
 @api_notes_bp.route("/notes", methods=["POST"])

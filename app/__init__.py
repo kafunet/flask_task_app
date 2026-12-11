@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, redirect, request, url_for
 
 from .config import config_by_name
-from .extensions import bcrypt, csrf, db, login_manager, migrate
+from .extensions import bcrypt, csrf, db, limiter, login_manager, migrate
 
 
 def create_app(config_name="development"):
@@ -13,12 +13,14 @@ def create_app(config_name="development"):
     login_manager.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
+    limiter.init_app(app)
 
     login_manager.login_view = "auth.login"
     login_manager.login_message = "Zaloguj sie, aby kontynuowac"
 
     # Imported models
     from . import models
+
     # Register Blueprint for init_app
     from .routes.auth import auth_bp
     from .routes.notes import notes_bp

@@ -1,14 +1,32 @@
 {% extends "base.html" %}
+
 {% block content %}
-<h1>Zaloguj się</h1>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    <p>{{ form.email.label }}<br>{{ form.email() }}
-       {% for e in form.email.errors %}<span class="error">{{ e }}</span>{% endfor %}</p>
-    <p>{{ form.password.label }}<br>{{ form.password() }}
-       {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}</p>
-    <p>{{ form.remember() }} {{ form.remember.label }}</p>
-    <p>{{ form.submit() }}</p>
-</form>
-<p>Nie masz konta? <a href="{{ url_for('auth.register') }}">Zarejestruj się</a></p>
+<div class="form-container">
+    <h2>Zaloguj się</h2>
+    
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }} <!-- Token CSRF -->
+
+        <div class="form-group">
+            {{ form.email.label(class_="form-label") }}
+            {{ form.email(class_="form-input") }}
+            
+            <!-- Pętla wyświetlająca błędy, jeśli e-mail jest pusty lub zły -->
+            {% for error in form.email.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label(class_="form-label") }}
+            {{ form.password(class_="form-input") }}
+            
+            {% for error in form.password.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class_="btn-primary") }}
+    </form>
+</div>
 {% endblock %}

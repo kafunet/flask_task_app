@@ -1,84 +1,75 @@
-* { box-sizing: border-box; }
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #f4f6f8;
-    margin: 0;
-    padding: 40px 20px;
-    color: #1a1a1a;
+/* Kontener formularza */
+.form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 100px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
 }
 
-.container {
-    max-width: 560px;
-    margin: 0 auto;
-    background: #fff;
-    padding: 32px 36px;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-}
-
-h1 { margin-top: 0; font-size: 24px; }
-
-.form {
-    display: flex;
-    gap: 8px;
+/* Nagłówek formularza */
+.form-container h2 {
+    text-align: center;
+    color: navyblue;
     margin-bottom: 20px;
 }
 
-.form input {
-    flex: 1;
+/* Grupa pola (etykieta + input + błąd) */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Etykiety */
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    font-size: 20px;
+}
+
+/* Pola tekstowe (inputy) */
+.form-input {
+    width: 100%;
     padding: 10px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 14px;
+    border: 5px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box; /* Ważne, by padding nie rozpychał szerokości */
+    transition: border-color 0.3s;
 }
 
-.form button {
-    padding: 10px 18px;
+/* Efekt po kliknięciu w pole (Focus) */
+.form-input:focus {
+    border-color: #4f46e5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* Przycisk zapisu/logowania */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
     background-color: #4f46e5;
-    color: white;
+    color:black;
     border: none;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: 4px;
+    font-size: 16px;
     cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
 }
 
-.form button:hover { background-color: #4338ca; }
-
-.lista-zadan { list-style: none; padding: 0; margin: 0; }
-
-.lista-zadan li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 14px;
+.btn-primary:hover {
+    background-color: #4338ca;
 }
 
-.lista-zadan li.wykonane label {
-    text-decoration: line-through;
-    color: #9ca3af;
-}
-
-.btn-usun {
-    background-color: #ef4444;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 6px;
-    cursor: pointer;
+/* Komunikaty o błędach z WTForms */
+.error-message {
+    color: #dc2626;
     font-size: 12px;
+    margin-top: 5px;
+    display: block;
 }
-
-.btn-usun:hover { background-color: #dc2626; }
-
-.flash-error {
-    background-color: #fee2e2;
-    color: #991b1b;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.pusta-lista { color: #9ca3af; font-size: 14px; }
